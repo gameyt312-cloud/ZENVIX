@@ -1,0 +1,12 @@
+{
+  "name": "ZENVIX",
+  "version": "1.0.0",
+  "officialDomain": "https://zenvix-ai.vercel.app",
+  "modules": [
+    { "id": "zen", "name": "Zen 1.1", "tier": "Free", "status": "available" },
+    { "id": "zynex", "name": "Zynex 1.1", "tier": "Premium", "status": "preview" },
+    { "id": "zyvex", "name": "Zyvex 1.1", "tier": "Premium", "status": "preview" }
+  ],
+  "aiProvider": "Puter",
+  "conversationStorage": "memory-only"
+}
