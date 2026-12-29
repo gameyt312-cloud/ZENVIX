@@ -101,3 +101,18 @@ Never paste the Client Secret or Session Secret into chat, frontend files, or Gi
 ## Important launch status
 
 The source code is prepared, but this package cannot be connected to accounts that only you can create. Until you complete the Supabase and Cloudflare setup above, the live website cannot authenticate users or generate AI responses. The real Roblox OAuth round-trip also requires your own registered app credentials. Test all three modules, image generation, account recovery and Roblox consent after deployment before calling the service production-ready.
+
+
+## Google sign-up and sign-in
+
+The sign-in page includes **Continue with Google**. Supabase creates the ZENVIX user automatically on the first successful Google authorization; later visits sign the same user in. Email/password sign-in remains available.
+
+One-time provider setup is required (OAuth cannot be enabled securely without provider credentials):
+
+1. In Google Cloud Console, create an OAuth client of type **Web application**.
+2. In Supabase, open **Authentication → Providers → Google**, enable it, and enter the Google Client ID and Client Secret.
+3. Copy the Supabase callback URL shown in that provider panel into the Google OAuth client's **Authorized redirect URIs**.
+4. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://zenvix-ai.vercel.app` and add `https://zenvix-ai.vercel.app/**` to Redirect URLs (or add the exact site URL if the dashboard expects a URL without a wildcard).
+5. Save. No Google Client Secret belongs in `config.js`, GitHub, or the browser.
+
+The public Supabase URL and publishable/anon key still need to be set in `config.js` for ZENVIX to identify the account project. The Google Client ID/Secret are stored only in Supabase. Google login does not configure the AI Worker; AI still needs its separate Worker URL.
