@@ -1,24 +1,15 @@
-# Roblox OAuth integration notes
+# Roblox creator connection
 
-Official callback URL for this deployment:
+ZENVIX uses Roblox OAuth as an optional, separate account connection. It does not request or store a Roblox password. The server routes handle the authorization code exchange and keep tokens in an encrypted HttpOnly cookie.
 
+Callback URL:
 `https://zenvix-ai.vercel.app/api/roblox/callback`
 
-## Security design
+Configure the Roblox OAuth app in the Creator Dashboard and add the following Vercel environment variables:
 
-- Authorization code flow with PKCE (S256) and a random state value.
-- OAuth state and verifier are stored briefly in an encrypted HttpOnly cookie.
-- Access and refresh tokens are stored only in an encrypted HttpOnly cookie; tokens are not returned to browser JavaScript.
-- AES-256-GCM encryption key is derived from `ROBLOX_SESSION_SECRET`.
-- Cookies use `SameSite=Lax`, `HttpOnly`, and `Secure` in production.
-- Disconnect clears the local session and attempts provider token revocation.
+- `ROBLOX_CLIENT_ID`
+- `ROBLOX_CLIENT_SECRET`
+- `ROBLOX_REDIRECT_URI=https://zenvix-ai.vercel.app/api/roblox/callback`
+- `ROBLOX_SESSION_SECRET` (random, at least 32 characters)
 
-## Required Vercel variables
-
-`ROBLOX_CLIENT_ID`, `ROBLOX_CLIENT_SECRET`, `ROBLOX_REDIRECT_URI`, `ROBLOX_SESSION_SECRET`.
-
-Do not put secrets in `app.js`, `index.html`, `config.json`, or GitHub. The `.env.example` file is safe to commit because it contains placeholders only.
-
-## Current capability boundary
-
-The integration links the Roblox account and attempts to list OAuth-authorized resources. It is not a remote Roblox Studio editor or publisher. Additional Roblox APIs, scopes, app approval and server-side operations would need to be designed and implemented separately, subject to Roblox's current platform rules.
+The OAuth app owner must meet Roblox's eligibility and identity-verification requirements. Do not bypass them. After setting the variables, redeploy Vercel. Account connection only reveals the resources Roblox authorizes; it does not provide a remote Roblox Studio editor or automatic publishing workflow.
